@@ -1,0 +1,21 @@
+#pragma once
+
+#include <string>
+
+enum class TokenType {
+	NUM, ID,
+	PLUS, MINUS, STAR, SLASH, CARET,
+	COMMA, LPAREN, RPAREN, END
+};
+
+struct Token {
+	TokenType type;
+	std::string value = "";
+
+	bool operator==(TokenType type) const {
+		return this->type == type;
+	}
+};
+
+
+

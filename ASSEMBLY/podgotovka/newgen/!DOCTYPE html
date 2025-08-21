@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Интерактивная карта МГУ</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f7fa;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    .map-container {
+      position: relative;
+      width: 1152px;
+      height: 768px;
+      margin: 0 auto;
+      background: url("data:image/png;base64,{{iVBORw0KGgoAAAANSUhEUgAABgAAAAQACAIAAACoEwUVAAEAAElEQVR4nHT9WbotS5IzAEkWO4EPmALMf3bAC12dMPEgyWLlD9ysus3Za6/wcLdGJmuc/6f/8//5//p/+b/NH7G7Cw4H+B/pf/s8//YdURjx5S746CElrDCEKIoCgJUIcoYCBgR2BRAAIJDYJfECzzz4}}") no-repeat center center;
+      background-size: contain;
+      border: 2px solid #ccc;
+      border-radius: 12px;
+    }
+    .room {
+      position: absolute;
+      background-color: rgba(255, 235, 59, 0.6);
+      border: 2px solid #fbc02d;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: bold;
+      color: #000;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .room:hover {
+      background-color: rgba(255, 235, 59, 0.9);
+      transform: scale(1.05);
+    }
+    #info {
+      margin-top: 20px;
+      padding: 15px;
+      background: white;
+      border-radius: 10px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>Интерактивная карта МГУ - Этаж 1</h1>
+  <div class="map-container">
+    <!-- Пример размещения комнат, координаты отрегулируйте точно по изображению -->
+    <div class="room" style="top: 630px; left: 900px;" onclick="showInfo('Аудитория 125', 'Лекционная аудитория, большая вместимость')">125</div>
+    <div class="room" style="top: 580px; left: 830px;" onclick="showInfo('Аудитория 119', 'Лаборатория для практических занятий')">119</div>
+    <div class="room" style="top: 440px; left: 870px;" onclick="showInfo('Аудитория 102', 'Кабинет математики')">102</div>
+    <div class="room" style="top: 400px; left: 780px;" onclick="showInfo('Аудитория 115', 'Лекционный зал №2')">115</div>
+    <div class="room" style="top: 500px; left: 740px;" onclick="showInfo('Аудитория 122', 'Кабинет заведующего кафедрой')">122</div>
+    <div class="room" style="top: 130px; left: 170px;" onclick="showInfo('Аудитория 104', 'Компьютерный класс')">104</div>
+    <div class="room" style="top: 190px; left: 270px;" onclick="showInfo('Аудитория 102', 'Кабинет математики')">102</div>
+    <div class="room" style="top: 310px; left: 290px;" onclick="showInfo('Аудитория 115', 'Лекционный зал')">115</div>
+    <div class="room" style="top: 450px; left: 200px;" onclick="showInfo('Аудитория 106', 'Семинарская аудитория')">106</div>
+    <div class="room" style="top: 500px; left: 250px;" onclick="showInfo('Аудитория 111', 'Преподавательская')">111</div>
+  </div>
+  <div id="info">
+    <strong>Нажмите на аудиторию на карте, чтобы узнать подробности</strong>
+  </div>
+
+  <script>
+    function showInfo(title, desc) {
+      document.getElementById('info').innerHTML = `<h3>${title}</h3><p>${desc}</p>`;
+    }
+  </script>
+</body>
+</html>
